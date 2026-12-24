@@ -262,12 +262,13 @@ namespace Emby.Server.Implementations
         /// Gets the current application name.
         /// </summary>
         /// <remarks>
-        /// Read from the AssemblyProduct attribute and reported as ProductName by /System/Info and
-        /// /System/Info/Public. It stays "Jellyfin Server" on purpose: the official clients use it to
-        /// recognize a compatible server, so the Siren branding does not reach it.
+        /// Reported as ProductName by /System/Info and /System/Info/Public. It stays "Jellyfin Server"
+        /// on purpose: the official clients use it to recognize a compatible server, while the PE
+        /// assembly metadata (AssemblyTitle, AssemblyProduct, AssemblyCompany) carries the Siren
+        /// branding for the OS shell, Task Manager and firewall prompts.
         /// </remarks>
         /// <value>The application name.</value>
-        public string ApplicationProductName { get; } = FileVersionInfo.GetVersionInfo(Assembly.GetEntryAssembly().Location).ProductName;
+        public string ApplicationProductName { get; } = "Jellyfin Server";
 
         public string SystemId => _deviceId.Value;
 

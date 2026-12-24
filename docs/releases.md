@@ -1,4 +1,4 @@
-# Releases e pacotes Linux
+# Releases e pacotes (Linux e Windows)
 
 Como uma versão do Siren vira pacotes instaláveis, e como instalar, atualizar e remover cada um.
 Tudo é feito pelo workflow `.github/workflows/release.yml` com os scripts de `packaging/`; nada
@@ -35,6 +35,8 @@ O push da tag dispara o workflow, que:
 | `siren-server_13.0.1_arm64.deb` | Pacote Debian/Ubuntu, ARM64 (Raspberry Pi 4/5 com SO de 64 bits etc.) |
 | `siren-server_13.0.1_linux-amd64.tar.gz` | Servidor + web client, sem instalador, x86-64 |
 | `siren-server_13.0.1_linux-arm64.tar.gz` | O mesmo para ARM64 |
+| `siren-server_13.0.1_windows-x64-setup.exe` | Instalador Windows x64 (Inno Setup) com `Siren.exe`, web client e `ffmpeg.exe` embutidos |
+| `siren-server_13.0.1_windows-x64.zip` | Pacote portátil Windows x64 (sem instalador), com `Siren.exe`, web client e `ffmpeg.exe` |
 | `siren-web_13.0.1.tar.gz` | Só o web client (a pasta `dist` do webpack) |
 | `SHA256SUMS` | Hashes de todos os arquivos acima; `sha256sum -c SHA256SUMS` confere o que foi baixado |
 
@@ -156,6 +158,24 @@ apagar a pasta (e o `--datadir`, se não quiser os dados).
 por um nginx/Caddy na frente do servidor ou por outro host. O servidor então roda com
 `--nowebclient` (ou continua servindo o dele; os dois não conflitam). O build é o mesmo que vai
 embutido nos outros pacotes, então a versão do web client de uma release é sempre uma só.
+
+## Instalar no Windows
+
+Baixe `siren-server_13.0.1_windows-x64-setup.exe` na GitHub Release e execute. O instalador
+(Inno Setup) já embute o runtime .NET 10, o cliente web (`web\`) e o `ffmpeg.exe`, cria os
+atalhos no Menu Iniciar e oferece a opção de iniciar o Siren automaticamente com o Windows.
+
+- **Dados, configuração, cache e logs:** `%LOCALAPPDATA%\Siren` (preservados em atualizações e
+  desinstalação).
+- **Porta padrão:** **8096** (`http://localhost:8096`).
+- **Versão portátil:** extraia `siren-server_13.0.1_windows-x64.zip` em qualquer pasta e abra
+  `start-background.vbs` (segundo plano) ou `siren.bat` (com console).
+
+Para testar o empacotamento localmente no Windows sem Inno Setup instalado:
+
+```powershell
+packaging\windows\build-windows.ps1 -Version 0.0.0-dev -ServerDir out\server -WebDir web\dist -FfmpegDir out\ffmpeg -OutDir out\packages -SkipInstaller
+```
 
 ## O que não é validado antes do primeiro run
 
